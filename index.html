@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mingyi Zhang · Zhejiang University</title>
+  <meta name="description" content="Mingyi Zhang is an undergraduate at Zhejiang University working on motion planning and control for autonomous racing.">
+  <meta name="author" content="Mingyi Zhang">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="Mingyi Zhang · Zhejiang University">
+  <meta property="og:description" content="Motion planning and control for autonomous racing">
+  <meta property="og:image" content="https://zmy-2006.github.io/MingYi-Zhang/assets/images/hero.jpg">
+  <meta property="og:type" content="profile">
+  <meta property="og:url" content="https://zmy-2006.github.io/MingYi-Zhang/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="2" y="4.4" width="20" height="15.2" rx="3"/><path d="m3.2 6 7.3 6a2.3 2.3 0 0 0 3 0l7.3-6"/></g></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.11.81-.26.81-.57l-.01-2.2c-3.3.71-4-1.4-4-1.4-.54-1.36-1.31-1.72-1.31-1.72-1.07-.73.08-.72.08-.72 1.18.08 1.81 1.21 1.81 1.21 1.05 1.81 2.77 1.29 3.44.98.1-.77.41-1.29.75-1.58-2.63-.3-5.4-1.31-5.4-5.85 0-1.3.47-2.36 1.22-3.18-.12-.3-.52-1.51.12-3.13 0 0 .99-.32 3.25 1.21a11.4 11.4 0 0 1 5.92 0c2.24-1.53 3.24-1.21 3.24-1.21.64 1.62.24 2.83.12 3.13.76.82 1.22 1.88 1.22 3.18 0 4.55-2.77 5.55-5.41 5.84.43.37.8 1.08.8 2.19l-.01 3.25c0 .31.22.68.82.57A11.8 11.8 0 0 0 12 .5Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6.8 4.6a1.2 1.2 0 0 1 1.8-1l12 7.4a1.2 1.2 0 0 1 0 2l-12 7.4a1.2 1.2 0 0 1-1.8-1Z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1.2"/><rect x="14" y="4" width="5" height="16" rx="1.2"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3.6 10V3.6H10m4 0h6.4V10m0 4v6.4H14m-4 0H3.6V14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  </svg>
+  <header>
+    <nav class="wrap" aria-label="Navigation" data-label="导航">
+      <a class="brand" href="#top" aria-label="Mingyi Zhang"><img src="mark.svg" alt="" width="64" height="36"></a>
+      <div class="links">
+        <a href="#research" data-zh="研究">Research</a>
+        <a href="#projects" data-zh="项目">Projects</a>
+        <a href="#about" data-zh="关于我">About</a>
+      </div>
+      <button class="language" type="button" aria-label="中文">中文</button>
+    </nav>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="name">
+      <div class="identity">
+        <h1 id="name" data-zh="张铭浥">Mingyi Zhang</h1>
+        <p class="bio"><span data-zh="我是">I’m an undergraduate at </span><strong data-zh="浙江大学">Zhejiang University</strong><span data-zh="自动化专业本科生，研究自主竞速中的运动规划与控制。"> working on motion planning and control for autonomous racing.</span></p>
+        <div class="social">
+          <a href="mailto:1839772842@qq.com"><svg aria-hidden="true"><use href="#mail"/></svg>1839772842@qq.com</a>
+          <a href="https://github.com/zmy-2006" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+        </div>
+      </div>
+      <div class="motion">
+        <video id="hero" width="1440" height="720" poster="assets/images/hero.jpg" preload="none" playsinline muted loop
+          aria-label="A TopoGap race car follows a path between two rivals" data-label="赛车沿蓝色规划路径从两车之间超越"></video>
+        <button type="button" class="round" id="motion-switch" aria-label="Play animation" aria-controls="hero" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+    </section>
+    <section id="research" aria-labelledby="race-title">
+      <div class="wrap study" id="topogap">
+        <div class="race-text">
+          <p class="eyebrow" data-zh="实车研究">Research</p>
+          <h2 id="race-title">TopoGap</h2>
+          <p class="summary" data-zh="我用稀疏高斯过程预测对手轨迹，从可通行的间隙中选择超车路线，并在 F1TENTH 赛车上验证。">I use sparse Gaussian processes to predict where opponents will be, then plan a path through the gaps between them.</p>
+          <a class="more" data-view="topogap" href="assets/video/middle.mp4"><span data-zh="观看实车实验">Watch F1TENTH track tests</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+        </div>
+        <div class="experiment">
+          <a class="track" href="assets/video/middle.mp4" data-view="topogap" aria-label="Enlarge on-track footage" data-label="查看实车实验">
+            <video id="lap" width="1920" height="1080" preload="none" muted loop playsinline poster="assets/images/track.jpg"></video>
+            <span class="round"><svg aria-hidden="true"><use href="#expand"/></svg></span>
+          </a>
+          <div class="race-tools">
+            <div class="modes" role="group" aria-label="Passing maneuver" data-label="超车方式">
+              <button type="button" data-zh="中间穿越" aria-pressed="true">Between cars</button>
+              <button type="button" data-zh="同侧双超" aria-pressed="false">Same side</button>
+              <button type="button" data-zh="先右后左" aria-pressed="false">Right then left</button>
+            </div>
+            <button type="button" class="round" id="lap-switch" aria-label="Play footage" aria-controls="lap" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="projects" class="wrap" aria-labelledby="work-title">
+      <h2 id="work-title" data-zh="项目">Selected projects</h2>
+      <div class="portfolio">
+        <article id="roboracer">
+          <a class="cover" href="assets/images/roboracer.webp" data-view="roboracer" aria-label="Enlarge the IFAC RoboRacer photo" data-label="查看 IFAC RoboRacer 赛车与奖杯">
+            <img src="assets/images/roboracer.webp" width="1440" height="1080" loading="lazy" alt="Race cars and runner-up trophy at IFAC RoboRacer" data-alt="参赛车辆与亚军奖杯">
+          </a>
+          <h3><a href="#roboracer" data-view="roboracer">IFAC RoboRacer</a></h3>
+          <p data-zh="亚洲第二。我负责跟车、超车策略与局部规划，并完成实车部署与联调。">I developed the local planner for following and overtaking. Our team finished second in Asia.</p>
+          <a class="more" href="https://2026ifac-roboracer.com/en/results.html" target="_blank" rel="noopener"><span data-zh="比赛结果">Race results</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+        </article>
+        <article id="sim-one">
+          <a class="cover" href="assets/video/sim-one.mp4" data-view="sim-one" aria-label="Watch the Sim-One driving demo" data-label="观看 Sim-One 自动驾驶仿真">
+            <img src="assets/images/sim-one.webp" width="1600" height="1000" loading="lazy" alt="Illustration of the intersection scenario in Sim-One" data-alt="Sim-One 路口让行场景示意图">
+          </a>
+          <h3><a href="#sim-one" data-view="sim-one">Sim-One</a></h3>
+          <p data-zh="浙江省工创赛金奖。我独立搭建自动驾驶系统，实现路口让行、绕障与自动泊车。">My autonomous driving system won gold in the simulation event at Zhejiang’s engineering competition.</p>
+          <a class="more" href="assets/video/sim-one.mp4" data-view="sim-one"><span data-zh="观看仿真">Watch simulation</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+        </article>
+        <article id="sky-engine">
+          <a class="cover" href="assets/video/sky-engine.mp4" data-view="sky-engine" aria-label="Watch the full Sky Engine film" data-label="观看穹光引擎完整展示片">
+            <img src="assets/images/sky.webp" width="1440" height="900" loading="lazy" alt="Volumetric image on the Sky Engine display" data-alt="穹光引擎旋转屏显示的立体图像">
+          </a>
+          <h3><a href="#sky-engine" data-view="sky-engine" data-zh="穹光引擎">Sky Engine</a></h3>
+          <p data-zh="我设计并制作了一台旋转体积显示器，用树莓派驱动两块 LED 点阵屏，呈现立体图像。">I designed and built a volumetric display with two spinning LED panels driven by a Raspberry Pi.</p>
+          <a class="more" href="assets/video/sky-engine.mp4" data-view="sky-engine"><span data-zh="观看展示片">Watch demo</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+        </article>
+      </div>
+    </section>
+    <section class="wrap about" id="about" aria-labelledby="about-title">
+      <div class="profile">
+        <h2 id="about-title" data-zh="关于我">About me</h2>
+        <img src="assets/images/mingyi-zhang.jpg" width="289" height="433" alt="Mingyi Zhang" data-alt="张铭浥" loading="lazy">
+      </div>
+      <dl>
+        <div>
+          <dt data-zh="教育背景">Education</dt>
+          <dd><strong data-zh="浙江大学控制科学与工程学院 · 自动化专业本科三年级">Zhejiang University · Automation, third year</strong>
+            <span data-zh="竺可桢学院工程教育高级班（ACEE）">College of Control Science and Engineering</span>
+            <span class="english" lang="en">ACEE Program, Chu Kochen Honors College</span>
+            <span data-zh="大二学年绩点 4.73 / 5.0，综合排名专业第 3">Second year · GPA 4.73/5.0 · 3rd in my major</span></dd>
+        </div>
+        <div>
+          <dt data-zh="在研项目">Ongoing research</dt>
+          <dd><strong data-zh="基于不完全信息 Stackelberg 博弈的诱导超车">Modeling overtaking feints with Stackelberg games</strong>
+            <span data-zh="竺可桢学院自然科学基金培育项目">Chu Kochen Honors College Natural Science Fund</span>
+            <strong data-zh="生成式世界模型驱动的端到端超车">End-to-end overtaking with generative world models</strong>
+            <span data-zh="国家级大学生创新训练项目">National Undergraduate Innovation Training Program</span></dd>
+        </div>
+        <div>
+          <dt data-zh="实习经历">Internship</dt>
+          <dd><strong data-zh="浪潮集团 · 人工智能算法实习">Inspur Group · AI Algorithms Intern</strong>
+            <span data-zh="结合 TabPFN、XGBoost 与大语言模型，开发智能表单决策系统。">I combined TabPFN, XGBoost and a language model to suggest form entries from free-text requests.</span></dd>
+        </div>
+        <div>
+          <dt data-zh="其他荣誉">Honors</dt>
+          <dd><strong data-zh="浙江省政府奖学金">Zhejiang Provincial Government Scholarship</strong>
+            <strong data-zh="“挑战杯”中国大学生创业计划竞赛浙江省银奖">Challenge Cup Entrepreneurship Competition · Zhejiang silver medal</strong></dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>© Mingyi Zhang</span>
+      <a href="mailto:1839772842@qq.com">1839772842@qq.com</a>
+      <a href="#top" class="round" aria-label="Back to top" data-label="回到顶部"><svg aria-hidden="true"><use href="#up"/></svg></a>
+    </div>
+  </footer>
+  <dialog id="viewer" aria-labelledby="project-title" aria-modal="true">
+    <div class="panel">
+      <div class="bar">
+        <h2 id="project-title"></h2>
+        <button type="button" class="round" aria-label="Close" data-label="关闭" autofocus><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </div>
+      <div class="screen"></div>
+      <div class="picker" role="group" aria-label="Select a scene" data-label="选择场景"></div>
+    </div>
+  </dialog>
+</body>
+</html>
