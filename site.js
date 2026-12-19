@@ -43,8 +43,43 @@
       ]
     }
   };
-  const trackFiles = new Set(projects.topogap.clips.map(clip => clip[2]));
-  const videoURL = file => 'assets/video/' + file + (trackFiles.has(file) ? '?v=2' : '');
+  // Each tier is an ordinary fast-start MP4. The original stays available
+  // through the link, even without JS. Sim-One already fits the smaller budget.
+  const connection = navigator.connection;
+  const narrow = matchMedia('(max-width: 740px)');
+  let slowPlayback = false;
+  const lowBandwidth = () => slowPlayback || connection?.saveData ||
+    ['slow-2g', '2g', '3g'].includes(connection?.effectiveType) || connection?.downlink < 2.6;
+  function videoURL(file) {
+    const compact = narrow.matches || lowBandwidth();
+    const tier = compact && file !== 'sim-one.mp4' ? 'compact' : 'web';
+    return 'assets/video/' + tier + '/' + file;
+  }
+
+  // A failed media request can still use the other encode. Preserve the
+  // playhead and the user's pause choice, including on chapter changes.
+  function setSource(video, file) {
+    video.dataset.file = file;
+    const url = videoURL(file);
+    const fallback = file === 'sim-one.mp4' ? 'assets/video/' + file :
+      url.replace(/\/(web|compact)\//, (_, tier) => tier === 'web' ? '/compact/' : '/web/');
+    video.onerror = () => {
+      if (!video.error || !video.hasAttribute('src')) return;
+      video.onerror = null;
+      const position = video.currentTime;
+      const playing = !video.paused;
+      video.src = fallback;
+      if (position) video.currentTime = position;
+      if (playing) video.play().catch(() => {});
+    };
+    video.src = url;
+  }
+  document.addEventListener('waiting', event => {
+    const video = event.target;
+    if (video instanceof HTMLVideoElement && video.currentTime > 0 && !video.seeking) {
+      slowPlayback = true;
+    }
+  }, true);
   function translate() {
     document.documentElement.lang = tr('zh-CN', 'en');
     document.title = tr('张铭浥 Mingyi Zhang · 浙江大学', 'Mingyi Zhang · Zhejiang University');
@@ -70,41 +105,71 @@
     translate();
   });
 
-  // Fetch motion footage only when the corresponding section is in view.
-  function preview(video, toggle, file) {
-    let wanted = !reduced.matches && !navigator.connection?.saveData;
-    let visible = false;
-    const sync = () => {
+  const previews = [
+    {video: hero, toggle: motion, file: 'hero.mp4'},
+    {video: $('#lap'), toggle: $('#lap-switch'), file: 'middle.mp4'}
+  ];
+  const autoPlay = () => !reduced.matches && !connection?.saveData;
+  const inForeground = () => !document.hidden && !viewer.open;
+
+  function bufferedEnd(video) {
+    return video.buffered.length ? video.buffered.end(0) : 0;
+  }
+
+  // Avoid two cold downloads in the first viewport. Give the hero a head
+  // start, unless the visitor scrolls to the track or selects a maneuver.
+  function updatePreviews() {
+    const [intro, track] = previews;
+    const heroActive = inForeground() && intro.wanted && intro.visible;
+    const end = bufferedEnd(hero);
+    const heroReady = end >= hero.duration - 0.05 ||
+      (!lowBandwidth() && end - hero.currentTime >= 3.5);
+    for (const p of previews) {
+      const {video} = p;
+      const deferTrack = p === track && heroActive && !heroReady && !p.requested &&
+        !video.hasAttribute('src') && !hero.error;
+      if (!p.visible || !p.wanted || !inForeground() || deferTrack) {
+        if (!video.paused) video.pause();
+        continue;
+      }
+      if (video.dataset.file !== p.file) setSource(video, p.file);
+      if (video.paused && !video.error) video.play().catch(p.sync);
+    }
+  }
+
+  const visibility = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const p = previews.find(item => item.video === entry.target);
+      p.visible = entry.isIntersecting && entry.intersectionRatio >= 0.2;
+    }
+    updatePreviews();
+  }, {threshold: 0.2});
+
+  for (const p of previews) {
+    const {video, toggle} = p;
+    p.wanted = autoPlay();
+    p.sync = () => {
       const label = video.paused ? tr('播放', 'Play') : tr('暂停', 'Pause');
       toggle.setAttribute('aria-label', label + (video === hero ? tr('动画',' animation') : tr('实车实验',' footage')));
       toggle.querySelector('use').setAttribute('href', video.paused ? '#play' : '#pause');
     };
-    function update() {
-      if (visible && wanted && !document.hidden && !viewer.open) {
-        if (!video.hasAttribute('src')) video.src = videoURL(file);
-        video.play().catch(sync);
-      } else video.pause();
-    }
-    function change(newFile) {
-      file = newFile;
-      video.src = videoURL(newFile);
-      wanted = true;
-      update();
-    }
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
+    video.addEventListener('play', p.sync);
+    video.addEventListener('pause', p.sync);
     toggle.hidden = false;
-    toggle.onclick = () => { wanted = video.paused; update(); };
-    reduced.addEventListener('change', () => { wanted = !reduced.matches; update(); });
-    document.addEventListener('visibilitychange', update);
-    new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting;
-      update();
-    }).observe(video);
-    return {sync, update, change};
+    toggle.onclick = () => {
+      p.requested = true;
+      p.wanted = video.paused;
+      updatePreviews();
+    };
+    visibility.observe(video);
   }
-  const previews = [preview(hero, motion, 'hero.mp4'), preview($('#lap'), $('#lap-switch'), 'middle.mp4')];
-  function updatePreviews() { previews.forEach(p => p.update()); }
+  hero.addEventListener('progress', updatePreviews);
+  hero.addEventListener('error', updatePreviews);
+  reduced.addEventListener('change', () => {
+    previews.forEach(p => { p.wanted = autoPlay(); });
+    updatePreviews();
+  });
+  document.addEventListener('visibilitychange', updatePreviews);
   let run = 0;
   const modes = document.querySelectorAll('.modes button');
   modes.forEach((button, i) => {
@@ -112,8 +177,9 @@
       run = i;
       modes.forEach((btn,j) => btn.setAttribute('aria-pressed', String(j === i)));
       const file = projects.topogap.clips[i][2];
-      document.querySelectorAll('[data-view=topogap]').forEach(a => a.href = videoURL(file));
-      previews[1].change(file);
+      document.querySelectorAll('[data-view=topogap]').forEach(a => a.href = 'assets/video/' + file);
+      Object.assign(previews[1], {file, requested: true, wanted: true});
+      updatePreviews();
     };
   });
   translate();
@@ -142,11 +208,10 @@
         video.controls = true;
         video.playsInline = true;
         video.loop = project === projects.topogap;
-        video.dataset.file = file;
-        video.src = videoURL(file);
+        setSource(video, file);
         if (file === 'sim-one.mp4') video.poster = 'assets/images/simulation.webp';
         if (file === 'sky-engine.mp4') video.poster = 'assets/images/sky.webp';
-        if (file === 'middle.mp4') video.poster = 'assets/images/track.jpg';
+        if (file === 'middle.mp4') video.poster = 'assets/images/track.webp';
         video.style.aspectRatio = file === 'sim-one.mp4' ? '640 / 452' : '16 / 9';
         screen.append(video);
       }

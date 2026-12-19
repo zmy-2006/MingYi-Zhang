@@ -14,8 +14,9 @@
   <meta property="og:url" content="https://zmy-2006.github.io/MingYi-Zhang/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="site.css">
-  <script src="site.js?v=2" defer></script>
+  <script src="site.js?v=3" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -50,7 +51,7 @@
         </div>
       </div>
       <div class="motion">
-        <video id="hero" width="1440" height="720" poster="assets/images/hero.jpg" preload="none" playsinline muted loop
+        <video id="hero" width="1440" height="720" poster="assets/images/hero.webp" preload="none" playsinline muted loop
           aria-label="A TopoGap race car follows a path between two rivals" data-label="赛车沿蓝色规划路径从两车之间超越"></video>
         <button type="button" class="round" id="motion-switch" aria-label="Play animation" aria-controls="hero" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
       </div>
@@ -61,11 +62,11 @@
           <p class="eyebrow" data-zh="实车研究">Research</p>
           <h2 id="race-title">TopoGap</h2>
           <p class="summary" data-zh="我用稀疏高斯过程预测对手轨迹，从可通行的间隙中选择超车路线，并在 F1TENTH 赛车上验证。">I use sparse Gaussian processes to predict where opponents will be, then plan a path through the gaps between them.</p>
-          <a class="more" data-view="topogap" href="assets/video/middle.mp4?v=2"><span data-zh="观看实车实验">Watch F1TENTH track tests</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+          <a class="more" data-view="topogap" href="assets/video/middle.mp4"><span data-zh="观看实车实验">Watch F1TENTH track tests</span><svg aria-hidden="true"><use href="#play"/></svg></a>
         </div>
         <div class="experiment">
-          <a class="track" href="assets/video/middle.mp4?v=2" data-view="topogap" aria-label="Enlarge on-track footage" data-label="查看实车实验">
-            <video id="lap" width="1920" height="1080" preload="none" muted loop playsinline poster="assets/images/track.jpg"></video>
+          <a class="track" href="assets/video/middle.mp4" data-view="topogap" aria-label="Enlarge on-track footage" data-label="查看实车实验">
+            <video id="lap" width="1920" height="1080" preload="none" muted loop playsinline poster="assets/images/track.webp"></video>
             <span class="round"><svg aria-hidden="true"><use href="#expand"/></svg></span>
           </a>
           <div class="race-tools">
@@ -84,7 +85,7 @@
       <div class="portfolio">
         <article id="roboracer">
           <a class="cover" href="assets/images/roboracer.webp" data-view="roboracer" aria-label="Enlarge the IFAC RoboRacer photo" data-label="查看 IFAC RoboRacer 赛车与奖杯">
-            <img src="assets/images/roboracer.webp" width="1440" height="1080" loading="lazy" alt="Race cars and runner-up trophy at IFAC RoboRacer" data-alt="参赛车辆与亚军奖杯">
+            <img src="assets/images/roboracer-cover.webp" width="1440" height="1080" loading="lazy" fetchpriority="low" alt="Race cars and runner-up trophy at IFAC RoboRacer" data-alt="参赛车辆与亚军奖杯">
           </a>
           <h3><a href="#roboracer" data-view="roboracer">IFAC RoboRacer</a></h3>
           <p data-zh="亚洲第二。我负责跟车、超车策略与局部规划，并完成实车部署与联调。">I developed the local planner for following and overtaking. Our team finished second in Asia.</p>
@@ -92,7 +93,7 @@
         </article>
         <article id="sim-one">
           <a class="cover" href="assets/video/sim-one.mp4" data-view="sim-one" aria-label="Watch the Sim-One driving demo" data-label="观看 Sim-One 自动驾驶仿真">
-            <img src="assets/images/sim-one.webp" width="1600" height="1000" loading="lazy" alt="Illustration of the intersection scenario in Sim-One" data-alt="Sim-One 路口让行场景示意图">
+            <img src="assets/images/sim-one-cover.webp" width="1600" height="1000" loading="lazy" fetchpriority="low" alt="Illustration of the intersection scenario in Sim-One" data-alt="Sim-One 路口让行场景示意图">
           </a>
           <h3><a href="#sim-one" data-view="sim-one">Sim-One</a></h3>
           <p data-zh="浙江省工创赛金奖。我独立搭建自动驾驶系统，实现路口让行、绕障与自动泊车。">My autonomous driving system won gold in the simulation event at Zhejiang’s engineering competition.</p>
@@ -100,7 +101,7 @@
         </article>
         <article id="sky-engine">
           <a class="cover" href="assets/video/sky-engine.mp4" data-view="sky-engine" aria-label="Watch the full Sky Engine film" data-label="观看穹光引擎完整展示片">
-            <img src="assets/images/sky.webp" width="1440" height="900" loading="lazy" alt="Volumetric image on the Sky Engine display" data-alt="穹光引擎旋转屏显示的立体图像">
+            <img src="assets/images/sky-cover.webp" width="1440" height="900" loading="lazy" fetchpriority="low" alt="Volumetric image on the Sky Engine display" data-alt="穹光引擎旋转屏显示的立体图像">
           </a>
           <h3><a href="#sky-engine" data-view="sky-engine" data-zh="穹光引擎">Sky Engine</a></h3>
           <p data-zh="我设计并制作了一台旋转体积显示器，用树莓派驱动两块 LED 点阵屏，呈现立体图像。">I designed and built a volumetric display with two spinning LED panels driven by a Raspberry Pi.</p>
@@ -111,7 +112,7 @@
     <section class="wrap about" id="about" aria-labelledby="about-title">
       <div class="profile">
         <h2 id="about-title" data-zh="关于我">About me</h2>
-        <img src="assets/images/mingyi-zhang.jpg" width="289" height="433" alt="Mingyi Zhang" data-alt="张铭浥" loading="lazy">
+        <img src="assets/images/mingyi-zhang.jpg" width="289" height="433" alt="Mingyi Zhang" data-alt="张铭浥" loading="lazy" fetchpriority="low">
       </div>
       <dl>
         <div>
