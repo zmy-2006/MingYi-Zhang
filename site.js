@@ -13,7 +13,7 @@
   const tr = (zh, eng) => en ? eng : zh;
   const projects = {
     'topogap': {
-      title: ['TopoGap · 实车实验（0.5×）', 'TopoGap · Track tests at half speed'],
+      title: ['TopoGap · 实车实验', 'TopoGap · Track tests'],
       clips: [
         ['中间穿越', 'Between cars', 'middle.mp4'],
         ['同侧双超', 'Same side', 'same-side.mp4'],
@@ -43,6 +43,8 @@
       ]
     }
   };
+  const trackFiles = new Set(projects.topogap.clips.map(clip => clip[2]));
+  const videoURL = file => 'assets/video/' + file + (trackFiles.has(file) ? '?v=2' : '');
   function translate() {
     document.documentElement.lang = tr('zh-CN', 'en');
     document.title = tr('张铭浥 Mingyi Zhang · 浙江大学', 'Mingyi Zhang · Zhejiang University');
@@ -79,13 +81,13 @@
     };
     function update() {
       if (visible && wanted && !document.hidden && !viewer.open) {
-        if (!video.hasAttribute('src')) video.src = 'assets/video/' + file;
+        if (!video.hasAttribute('src')) video.src = videoURL(file);
         video.play().catch(sync);
       } else video.pause();
     }
     function change(newFile) {
       file = newFile;
-      video.src = 'assets/video/' + newFile;
+      video.src = videoURL(newFile);
       wanted = true;
       update();
     }
@@ -110,7 +112,7 @@
       run = i;
       modes.forEach((btn,j) => btn.setAttribute('aria-pressed', String(j === i)));
       const file = projects.topogap.clips[i][2];
-      document.querySelectorAll('[data-view=topogap]').forEach(a => a.href = 'assets/video/' + file);
+      document.querySelectorAll('[data-view=topogap]').forEach(a => a.href = videoURL(file));
       previews[1].change(file);
     };
   });
@@ -141,7 +143,7 @@
         video.playsInline = true;
         video.loop = project === projects.topogap;
         video.dataset.file = file;
-        video.src = 'assets/video/' + file;
+        video.src = videoURL(file);
         if (file === 'sim-one.mp4') video.poster = 'assets/images/simulation.webp';
         if (file === 'sky-engine.mp4') video.poster = 'assets/images/sky.webp';
         if (file === 'middle.mp4') video.poster = 'assets/images/track.jpg';
