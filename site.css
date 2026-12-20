@@ -237,3 +237,48 @@ html:lang(zh) .summary,html:lang(zh) article p{line-height:1.72;letter-spacing:0
   :root{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
+
+/* The method shares the research section with the on-track footage. */
+#research{padding-bottom:0}
+#method{background:white;margin-top:clamp(65px,6.5vw,105px)}
+#method .wrap{padding-block:clamp(58px,5.8vw,90px);border-bottom:1px solid var(--line)}
+#method-title{text-align:center;font-size:clamp(32px,3.5vw,46px);text-wrap:balance}
+.method-drawing{margin:26px 0 30px}
+#plan{width:100%;height:auto;aspect-ratio:1120/395;overflow:visible;fill:inherit}
+#plan .diagram-label{font-size:17px;letter-spacing:-.01em}
+#plan .measure{font:600 29px var(--title);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+#plan .unit{font-weight:500;font-size:17px;letter-spacing:-.02em}
+#plan .sample{cursor:pointer;color:#586575}
+#plan .station{font:italic 18px Georgia,serif;fill:currentColor}
+#plan .sample:is(:hover,:focus-visible,[aria-pressed=true]){color:var(--blue)}
+#plan .sample[aria-pressed=true] text{font-weight:700}
+#plan .gap-trace{stroke-dasharray:1;stroke-dashoffset:0}
+#plan .revealed .gap-trace{animation:trace-line 1.05s var(--ease) both}
+#plan .revealed .plan-layer{animation:draw-in .4s var(--ease) both}
+#plan .revealed .label-layer{animation:draw-in .35s .24s ease-out both}
+#plan .revealed .forecast-car{animation:draw-in .3s ease-out backwards}
+@keyframes trace-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes draw-in{from{opacity:0}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,36px)}
+.steps button{display:flex;flex-direction:column;align-items:flex-start;gap:10px;border-top:2px solid #d2d2d7;text-align:left;padding:18px 0 0;color:var(--gray);transition:border-color .25s}
+.steps button span:first-child{font:600 clamp(18px,1.8vw,22px)/1.25 var(--title);letter-spacing:-.01em;color:var(--ink)}
+.steps button span+span{text-wrap:pretty}
+.steps button:is(:hover,[aria-pressed=true]){border-color:var(--blue)}
+.steps button:is(:hover,[aria-pressed=true]) span:first-child{color:var(--blue)}
+#step-copy{display:none}
+@media(max-width:740px){
+  #method{margin-top:46px}
+  #method .wrap{padding-block:46px}
+  #method-title{font-size:clamp(26px,6.7vw,32px)}
+  html:lang(zh) #method-title{font-size:clamp(21px,6.35vw,30px)}
+  .method-drawing{margin:27px 0 21px}
+  #plan{aspect-ratio:414/524;max-width:420px;margin:auto}
+  #plan .diagram-label{font-size:18px}
+  #plan .measure{font-size:26px}
+  #plan .station{font-size:19px}
+  .steps{gap:10px}
+  .steps button{padding:12px 0 6px;align-items:center;text-align:center;min-height:46px}
+  .steps button span:first-child{font-size:clamp(13px,3.65vw,18px)}
+  .steps button span+span{display:none}
+  #step-copy{display:block;color:var(--gray);font-size:15px;line-height:1.55;margin:10px auto 0;text-align:center;text-wrap:pretty;min-height:4.65em}
+}

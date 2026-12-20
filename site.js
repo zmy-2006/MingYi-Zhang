@@ -96,6 +96,7 @@
       });
     }
     previews.forEach(p => p.sync());
+    document.dispatchEvent(new Event("topogap:language"));
   }
   language.addEventListener('click', () => {
     const url = new URL(location.href);

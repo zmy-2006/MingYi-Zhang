@@ -15,8 +15,9 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/images/hero.webp" fetchpriority="high">
-  <link rel="stylesheet" href="site.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="site.css?v=5">
+  <script src="site.js?v=5" defer></script>
+  <script src="method.js" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
@@ -79,6 +80,29 @@
           </div>
         </div>
       </div>
+      <section id="method" aria-labelledby="method-title">
+        <div class="wrap">
+          <h3 id="method-title" data-zh="基于时间对齐的间隙规划">Time-aligned gap planning</h3>
+          <figure class="method-drawing">
+            <svg id="plan" role="img" xmlns="http://www.w3.org/2000/svg"></svg>
+          </figure>
+          <div class="steps" role="group" aria-labelledby="method-title">
+            <button type="button" aria-controls="plan" aria-pressed="false">
+              <span data-zh="对手预测">Prediction</span>
+              <span data-zh="稀疏高斯过程预测对手的横向偏移和纵向速度，每 20 毫秒向前推演一步。">Sparse Gaussian processes predict each rival’s lateral offset and forward speed in 20&nbsp;ms steps.</span>
+            </button>
+            <button type="button" aria-controls="plan" aria-pressed="false">
+              <span data-zh="间隙选择">Gap selection</span>
+              <span data-zh="按自车到达时间比较五个截面的可用宽度。本例只有中间间隙全程超过 0.34 米。">TopoGap compares gaps at the predicted arrival times for five cross sections. Here, only the middle gap stays above 0.34&nbsp;m.</span>
+            </button>
+            <button type="button" aria-controls="plan" aria-pressed="true">
+              <span data-zh="轨迹优化">Trajectory</span>
+              <span data-zh="模型预测控制（MPC）在选定走廊内优化轨迹，并约束车速和转角。">Model predictive control (MPC) optimizes the path within the chosen corridor under speed and steering constraints.</span>
+            </button>
+          </div>
+          <p id="step-copy" aria-live="polite"></p>
+        </div>
+      </section>
     </section>
     <section id="projects" class="wrap" aria-labelledby="work-title">
       <h2 id="work-title" data-zh="项目">Selected projects</h2>
