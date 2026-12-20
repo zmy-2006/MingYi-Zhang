@@ -29,14 +29,16 @@ dialog{padding:0;width:min(980px,94vw);max-width:none;max-height:94dvh;color:var
 dialog::backdrop{background:rgba(12,15,22,.65);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 html:has(dialog[open]){overflow:hidden}
 dialog[open]{animation:enter .25s var(--ease)}
-@keyframes enter{from{opacity:.1;transform:translateY(12px) scale(.995)}}
+@keyframes enter{from{opacity:0}}
 .panel{padding:0 22px 22px}
 .bar{justify-content:space-between;padding:17px 0;gap:10px}
 .bar h2{font-size:23px;letter-spacing:-.012em}
-.screen{display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--soft);border-radius:12px}
-.screen video,.screen img{width:100%;height:auto;object-fit:contain;max-height:calc(94dvh - 160px)}
+.screen{position:relative;width:100%;aspect-ratio:16/9;max-height:calc(94dvh - 160px);overflow:hidden;background:var(--soft);border-radius:12px}
+[data-project="sim-one"] .screen{aspect-ratio:640/452}
+[data-project="roboracer"] .screen{aspect-ratio:4/3}
+.screen video,.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 .screen video{background:#111}
-.screen img.part{padding:25px;aspect-ratio:16/9}
+.screen img.part{padding:clamp(10px,2vw,25px)}
 .picker{justify-content:center;gap:clamp(20px,4vw,48px);margin:15px auto -4px;flex-wrap:wrap;row-gap:0}
 .picker:empty{display:none}
 .picker button{padding:8px 0;border-bottom:2px solid transparent;color:var(--gray);font-size:16px;font-weight:500}
@@ -197,6 +199,9 @@ html:lang(zh) .summary,html:lang(zh) article p{line-height:1.72;letter-spacing:0
   .bar{padding:11px 4px}
   .bar h2{font-size:17px}
   .bar .round{width:31px;height:31px}
+  [data-project="sky-engine"] .screen{aspect-ratio:4/3}
+  [data-project="sky-engine"] .picker{justify-content:space-around;column-gap:0}
+  [data-project="sky-engine"] .picker button{font-size:clamp(12px,3.5vw,14px)}
   .picker{gap:0 17px;margin:7px auto 0}
   .picker button{font-size:14px}
   dialog{border-radius:16px;width:96vw}
@@ -220,7 +225,7 @@ html:lang(zh) .summary,html:lang(zh) article p{line-height:1.72;letter-spacing:0
   .picker button{font-size:13px}
 }
 @media(max-height:520px) and (orientation:landscape){
-  .screen img,.screen video{max-height:calc(96dvh - 100px)}
+  .screen{max-height:calc(96dvh - 100px)}
   .bar{padding:5px 2px}
   .bar h2{font-size:17px}
   .bar .round{width:28px;height:28px}

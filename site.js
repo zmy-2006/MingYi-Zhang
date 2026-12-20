@@ -38,8 +38,9 @@
       clips: [
         ['展示视频', 'Film', 'sky-engine.mp4'],
         ['传动结构', 'Drive', 'drive.webp'],
-        ['扩展板', 'Circuit board', 'board.webp'],
-        ['触控屏', 'Touchscreen', 'display.webp']
+        ['扩展板', 'PCB', 'board.webp'],
+        ['焊接', 'Soldering', 'soldering.webp'],
+        ['触控屏', 'Display', 'display.webp']
       ]
     }
   };
@@ -188,7 +189,9 @@
   scrollNav();
   window.addEventListener('scroll',scrollNav, {passive:true});
 
+  let selection = 0;
   function clearMedia() {
+    ++selection;
     const active = screen.querySelector('video');
     if (active) {
       active.pause();
@@ -197,7 +200,8 @@
     }
     screen.replaceChildren();
   }
-  function select(project, index, autoplay = true) {
+  async function select(project, index, autoplay = true) {
+    const current = ++selection;
     const [zh, eng, file, time] = project.clips[index];
     Array.from(picker.children).forEach((item, n) => item.setAttribute('aria-pressed', String(n === index)));
     if (file.endsWith('.mp4')) {
@@ -212,23 +216,33 @@
         if (file === 'sim-one.mp4') video.poster = 'assets/images/simulation.webp';
         if (file === 'sky-engine.mp4') video.poster = 'assets/images/sky.webp';
         if (file === 'middle.mp4') video.poster = 'assets/images/track.webp';
-        video.style.aspectRatio = file === 'sim-one.mp4' ? '640 / 452' : '16 / 9';
         screen.append(video);
       }
+      screen.querySelector('img')?.remove();
+      video.hidden = false;
       video.setAttribute('aria-label', tr(...project.title) + ' · ' + tr(zh, eng));
       if (time != null) video.currentTime = time;
       if (autoplay) video.play().catch(() => {});
     } else {
-      clearMedia();
+      const video = screen.querySelector('video');
+      video?.pause();
       const photo = new Image();
-      photo.alt = tr(zh, eng);
+      photo.alt = file === 'soldering.webp'
+        ? tr('焊接旋转显示器内部电路板的特写', 'Soldering the circuit board inside the rotating display')
+        : tr(zh, eng);
       photo.src = 'assets/images/' + file;
       if (file === 'drive.webp' || file === 'board.webp') photo.className = 'part';
+      // Keep the previous frame visible until the replacement is ready.
+      try { await photo.decode(); } catch { /* Leave the native alt text available. */ }
+      if (current !== selection || !viewer.open) return;
+      if (video) video.hidden = true;
+      screen.querySelector('img')?.remove();
       screen.append(photo);
     }
   }
   function show(key, autoplay) {
     const project = projects[key];
+    viewer.dataset.project = key;
     $('#project-title').textContent = tr(...project.title);
     picker.replaceChildren();
     if (project.clips.length > 1) {
